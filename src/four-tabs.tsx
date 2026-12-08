@@ -12,6 +12,7 @@ import type { DayPlan, Employee } from './types';
 import { CostScreen } from './manage-screens';
 import { HomeScreen, MonthScreen, WeekScreen } from './schedule-screens';
 import { useStore } from './store';
+import { SyncControls } from './sync-ui';
 
 export type TabId = 'hoje' | 'nova' | 'escala' | 'custos';
 
@@ -210,6 +211,7 @@ function TodayTab({ onEdit, onHelp, onInstall, onImport }: { onEdit: (id: string
         <button className="btn btn-primary" type="button" onClick={addPerson}>Nova pessoa</button>
         <button className="btn" type="button" onClick={() => setSectorsOpen((value) => !value)}>Setores e horários</button>
         <button className="btn" type="button" onClick={onHelp}>Ajuda</button>
+        <SyncControls />
         <button className="btn" type="button" onClick={onInstall}>Instalar na tela inicial</button>
         <label className="btn">Trazer cópia<input hidden type="file" accept="application/json,.json" onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) onImport(file); }} /></label>
       </div>

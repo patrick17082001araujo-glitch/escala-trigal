@@ -33,6 +33,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff,woff2}'],
         navigateFallback: `${base}index.html`,
+        // O app nunca guarda em cache as chamadas de entrada e de dados do Firebase.
+        navigateFallbackDenylist: [/^\/__\//, /googleapis\.com/, /firebaseapp\.com/],
         modifyURLPrefix: {
           '': base,
         },

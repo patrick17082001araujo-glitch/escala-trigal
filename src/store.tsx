@@ -2,6 +2,8 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { emptyDatabase } from './data/seed';
 import type { Database } from './types';
+import { useCloudSync } from './sync';
+import type { SyncInfo } from './sync';
 import { deletePhoto, loadDatabase, loadPhotos, replacePhotos, saveDatabase, savePhoto } from './lib/storage';
 
 interface Ask {
@@ -21,6 +23,9 @@ interface StoreValue {
   commit: (recipe: (db: Database) => Database, detail?: string) => Promise<boolean>;
   setPhoto: (id: string, dataUrl: string | null) => Promise<void>;
   replaceAll: (db: Database, photos: Record<string, string>) => Promise<void>;
+  /** Sincronização com a nuvem. null quando não está ligada. */
+  sync: SyncInfo | null;
+  leaveCode: () => void;
 }
 
 const StoreContext = createContext<StoreValue | null>(null);
@@ -29,14 +34,19 @@ export function StoreProvider({
   children,
   initial,
   readOnly = false,
+  code = null,
+  onLeave,
 }: {
   children: ReactNode;
   initial?: Database;
   readOnly?: boolean;
+  code?: string | null;
+  onLeave?: () => void;
 }) {
   const [db, setDb] = useState<Database>(() => initial ?? loadDatabase() ?? emptyDatabase());
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [ask, setAsk] = useState<Ask | null>(null);
+  const sync = useCloudSync({ code, enabled: !readOnly, db, applyCloud: setDb });
 
   useEffect(() => {
     if (!readOnly) saveDatabase(db);
@@ -85,7 +95,7 @@ export function StoreProvider({
   }
 
   return (
-    <StoreContext.Provider value={{ db, photos, readOnly, ask, answer, confirm, write, commit, setPhoto, replaceAll }}>
+    <StoreContext.Provider value={{ db, photos, readOnly, ask, answer, confirm, write, commit, setPhoto, replaceAll, sync, leaveCode: () => onLeave?.() }}>
       {children}
     </StoreContext.Provider>
   );

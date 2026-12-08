@@ -19,6 +19,7 @@ import { PrintViews } from './print-views';
 import type { PrintJob, Screen } from './screen';
 import { FourTabs, PersonDays, type TabId } from './four-tabs';
 import { useStore } from './store';
+import { SyncStatusLine } from './sync-ui';
 
 interface InstallPrompt extends Event {
   prompt: () => Promise<void>;
@@ -186,6 +187,7 @@ export function Shell() {
             </div>
           )}
         </header>
+        {!store.readOnly ? <SyncStatusLine /> : null}
         {store.readOnly ? <div className="note">Você está só olhando esta escala. Nada fica salvo neste celular. <button className="btn" type="button" onClick={() => { location.hash = ''; }}>Fechar esta escala</button></div> : null}
         {notice ? <div className="note">{notice} <button className="btn" type="button" onClick={() => setNotice('')}>Fechar aviso</button></div> : null}
         <main>

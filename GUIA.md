@@ -20,6 +20,18 @@ Faça isto uma vez.
 
 Se aparecer o botão **Instalar na tela inicial** dentro do aplicativo, pode tocar nele.
 
+## Ver a mesma escala em vários celulares
+
+Todos os celulares com o código da padaria veem a mesma escala. Quando alguém salva uma mudança, ela aparece nos outros celulares sozinha.
+
+1. Na primeira vez, digite o código da padaria e toque em **Entrar**.
+2. Para colocar em outro celular, toque em **Link para outro celular** e mande pelo WhatsApp. Quem abrir o link já entra, sem digitar nada.
+3. Se faltar internet, a mudança fica salva no celular e vai para a nuvem quando a internet voltar. A linha no alto da tela diz: **Salvo na nuvem ✓**, **Sem internet: salvo no celular, envia quando voltar** ou **Erro ao salvar**.
+
+Quem tem o código vê e muda a escala. Não passe o código para quem não é da padaria.
+As fotos ficam só em cada celular. O resto vai para a nuvem.
+Para trocar de código, toque em **Sair deste código**. A escala continua guardada na nuvem.
+
 ## As quatro abas
 
 Embaixo da tela há quatro botões grandes.

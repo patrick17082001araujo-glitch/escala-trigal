@@ -205,3 +205,11 @@ details.more summary { min-height: 56px; display: flex; align-items: center; fon
   body[data-print='guia'] main { padding: 0; }
   @page { size: A4 landscape; margin: 6mm; }
 }
+
+.sync { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0; padding: 8px 14px; border-radius: 14px; border: 2px solid var(--line); background: var(--white); font-weight: 700; font-size: 18px; }
+.sync-salvo { background: #d9f0e3; color: #0e4a2e; border-color: #0e4a2e; }
+.sync-offline, .sync-salvando, .sync-conectando { background: var(--butter); color: var(--brown); border-color: var(--brown); }
+.sync-erro { background: var(--alert-bg); color: var(--alert-ink); border-color: var(--alert-ink); }
+.code-card h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.1; }
+.code-card .btn { margin-top: 12px; }
+@media print { .sync { display: none; } }

@@ -14,6 +14,7 @@ import { WEEKDAY_NAMES } from './types';
 import type { Employee, Scenario } from './types';
 import type { Screen } from './screen';
 import { useStore } from './store';
+import { SyncControls } from './sync-ui';
 
 export function PeopleScreen({ onOpen }: { onOpen: (id: string) => void }) {
   const { db, photos } = useStore();
@@ -418,6 +419,7 @@ export function HelpScreen({ onPrint }: { onPrint: () => void }) {
   return (
     <div>
       <Guide markdown={guia} />
+      <SyncControls />
       <div className="stack no-print">
         <button className="btn" type="button" onClick={onPrint}>Imprimir este guia</button>
       </div>
