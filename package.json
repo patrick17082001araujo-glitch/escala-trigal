@@ -1,0 +1,30 @@
+{
+  "name": "escala-trigal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "vite build --config vite.single.config.ts",
+    "test": "vitest run",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.2.5",
+    "@fontsource/fraunces": "^5.2.5",
+    "lz-string": "^1.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.4",
+    "vite-plugin-pwa": "^0.21.2",
+    "vite-plugin-singlefile": "^2.1.0",
+    "vitest": "^3.0.9"
+  }
+}
