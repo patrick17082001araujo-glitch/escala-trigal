@@ -65,3 +65,30 @@ export function loadLocalBackup(): string | null {
     return null;
   }
 }
+
+/** Marca que este celular tem mudança que ainda não chegou na nuvem (sobrevive a fechar o app). */
+const UNSENT_PREFIX = 'trigal-escala-nao-enviado-';
+
+export function markUnsent(code: string): void {
+  try {
+    localStorage.setItem(UNSENT_PREFIX + code, '1');
+  } catch {
+    // sem espaço: segue sem a marca
+  }
+}
+
+export function clearUnsent(code: string): void {
+  try {
+    localStorage.removeItem(UNSENT_PREFIX + code);
+  } catch {
+    // ignora
+  }
+}
+
+export function hasUnsent(code: string): boolean {
+  try {
+    return localStorage.getItem(UNSENT_PREFIX + code) === '1';
+  } catch {
+    return false;
+  }
+}

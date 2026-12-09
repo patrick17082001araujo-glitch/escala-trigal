@@ -106,16 +106,26 @@ No domingo a padaria está fechada. A tela avisa isso.
 
 ## Trocar um nome
 
-O nome novo aparece em todas as telas.
+O nome novo aparece em todas as telas e em todos os celulares.
 
-1. Toque em **Funcionários**.
-2. Toque no nome.
-3. Escreva o nome novo.
+1. Na aba **Como é hoje**, ache a pessoa.
+2. Toque em **Mudar nome**, embaixo do nome dela. (Também dá para tocar no nome e usar o mesmo botão lá em cima.)
+3. Escreva o nome novo. Se quiser, mude o **Setor / função** e o **Período**.
 4. Toque em **Salvar**.
 5. A pergunta aparece: **Salvar esta mudança?**
 6. Toque em **Sim**.
 
 Se não quiser guardar, toque em **Não**.
+
+## Excluir uma pessoa
+
+1. Na aba **Como é hoje**, ache a pessoa.
+2. Toque em **Excluir pessoa**, embaixo do nome dela.
+3. A pergunta aparece: **Excluir (nome) da escala?**
+4. Toque em **Sim**.
+
+A pessoa sai da escala em todos os celulares.
+Se foi sem querer, toque em **Desfazer** no aviso que aparece por alguns segundos.
 
 ## Colocar uma foto
 

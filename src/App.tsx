@@ -20,6 +20,7 @@ import type { PrintJob, Screen } from './screen';
 import { FourTabs, PersonDays, type TabId } from './four-tabs';
 import { useStore } from './store';
 import { SyncStatusLine } from './sync-ui';
+import { PeopleUiProvider, PersonEditScreen, usePeopleUi } from './person-actions';
 
 interface InstallPrompt extends Event {
   prompt: () => Promise<void>;
@@ -69,7 +70,16 @@ function screenTitle(screen: Screen): string {
 }
 
 export function Shell() {
+  return (
+    <PeopleUiProvider>
+      <ShellInner />
+    </PeopleUiProvider>
+  );
+}
+
+function ShellInner() {
   const store = useStore();
+  const peopleUi = usePeopleUi();
   const [stack, setStack] = useState<Screen[]>([{ name: 'hoje', date: todayISO() }]);
   const [printJob, setPrintJob] = useState<PrintJob | null>(null);
   const [chooser, setChooser] = useState(false);
@@ -191,7 +201,7 @@ export function Shell() {
         {store.readOnly ? <div className="note">Você está só olhando esta escala. Nada fica salvo neste celular. <button className="btn" type="button" onClick={() => { location.hash = ''; }}>Fechar esta escala</button></div> : null}
         {notice ? <div className="note">{notice} <button className="btn" type="button" onClick={() => setNotice('')}>Fechar aviso</button></div> : null}
         <main>
-          {editor && !store.readOnly ? <PersonDays employeeId={editor.id} which={editor.which} onClose={() => setEditor(null)} /> : screen.name === 'falta' ? <CoverScreen initial={screen} onDone={back} /> : screen.name === 'ajuda' ? <HelpScreen onPrint={() => { document.body.dataset.print = 'guia'; window.print(); }} /> : screen.name === 'limites' ? <LimitsScreen /> : screen.name === 'horarios' ? <HoursScreen onOpen={(shiftId) => push({ name: 'horario', shiftId })} /> : screen.name === 'horario' ? <HourEditor shiftId={screen.shiftId} /> : (
+          {peopleUi.editingId && !store.readOnly ? <PersonEditScreen /> : editor && !store.readOnly ? <PersonDays employeeId={editor.id} which={editor.which} onClose={() => setEditor(null)} /> : screen.name === 'falta' ? <CoverScreen initial={screen} onDone={back} /> : screen.name === 'ajuda' ? <HelpScreen onPrint={() => { document.body.dataset.print = 'guia'; window.print(); }} /> : screen.name === 'limites' ? <LimitsScreen /> : screen.name === 'horarios' ? <HoursScreen onOpen={(shiftId) => push({ name: 'horario', shiftId })} /> : screen.name === 'horario' ? <HourEditor shiftId={screen.shiftId} /> : (
             <FourTabs
               tab={tab}
               onEdit={(id, which) => setEditor({ id, which })}
@@ -219,10 +229,10 @@ export function Shell() {
           )}
         </main>
         <nav className="tabs" aria-label="Abas">
-          <button type="button" aria-current={tab === 'hoje' ? 'page' : undefined} onClick={() => { setEditor(null); setTab('hoje'); go({ name: 'hoje', date: todayISO() }); }}>Como é hoje</button>
-          <button type="button" aria-current={tab === 'nova' ? 'page' : undefined} onClick={() => { setEditor(null); setTab('nova'); go({ name: 'hoje', date: todayISO() }); }}>Nova escala 5x2</button>
-          <button type="button" aria-current={tab === 'escala' ? 'page' : undefined} onClick={() => { setEditor(null); setTab('escala'); go({ name: 'hoje', date: todayISO() }); }}>Escala da semana / mês</button>
-          <button type="button" aria-current={tab === 'custos' ? 'page' : undefined} onClick={() => { setEditor(null); setTab('custos'); go({ name: 'hoje', date: todayISO() }); }}>Custos</button>
+          <button type="button" aria-current={tab === 'hoje' ? 'page' : undefined} onClick={() => { peopleUi.closeEdit(); setEditor(null); setTab('hoje'); go({ name: 'hoje', date: todayISO() }); }}>Como é hoje</button>
+          <button type="button" aria-current={tab === 'nova' ? 'page' : undefined} onClick={() => { peopleUi.closeEdit(); setEditor(null); setTab('nova'); go({ name: 'hoje', date: todayISO() }); }}>Nova escala 5x2</button>
+          <button type="button" aria-current={tab === 'escala' ? 'page' : undefined} onClick={() => { peopleUi.closeEdit(); setEditor(null); setTab('escala'); go({ name: 'hoje', date: todayISO() }); }}>Escala da semana / mês</button>
+          <button type="button" aria-current={tab === 'custos' ? 'page' : undefined} onClick={() => { peopleUi.closeEdit(); setEditor(null); setTab('custos'); go({ name: 'hoje', date: todayISO() }); }}>Custos</button>
         </nav>
         {store.ask ? (
           <div className="dialog-back">

@@ -13,6 +13,7 @@ import { CostScreen } from './manage-screens';
 import { HomeScreen, MonthScreen, WeekScreen } from './schedule-screens';
 import { useStore } from './store';
 import { SyncControls } from './sync-ui';
+import { PersonButtons } from './person-actions';
 
 export type TabId = 'hoje' | 'nova' | 'escala' | 'custos';
 
@@ -114,6 +115,7 @@ export function PersonDays({
     <div data-screen="pessoa-dias">
       <h1>{employee.name || 'Nova pessoa'}</h1>
       <p className="hint">{which === 'today' ? 'Como trabalha hoje' : 'Nova escala 5x2'} · {sectorName(db, employee.sectorId)}</p>
+      <PersonButtons id={employee.id} onDeleted={onClose} />
       <p className={over ? 'gap' : 'hint'}><strong>{hoursLabel(days)}</strong>{over ? ' · passou de 42 horas' : ''}</p>
       <button className="btn" type="button" onClick={copyAll}>Copiar para todos os dias</button>
       {days.map((day) => (
@@ -195,15 +197,18 @@ function TodayTab({ onEdit, onHelp, onInstall, onImport }: { onEdit: (id: string
         const over = minutesOf(employee.today) > db.settings.maxWeeklyHours * 60;
         const sample = employee.today.find((day) => day.works);
         return (
-          <button className="person-btn" type="button" key={employee.id} onClick={() => onEdit(employee.id)}>
-            <Face employee={employee} photo={photos[employee.id]} color={sectorColor(db, employee.sectorId)} />
-            <span>
-              <strong>{employee.name}</strong>
-              <span className="meta">{sectorName(db, employee.sectorId)} · {sample ? `${sample.start} às ${sample.end}` : 'Folga'} · pausa {sample?.breakMin ?? 0} min</span>
-              <span className="meta">{patternLabel(employee.today)}</span>
-              <span className={over ? 'gap' : 'meta'}>{hoursLabel(employee.today)}</span>
-            </span>
-          </button>
+          <div className="person-card" key={employee.id}>
+            <button className="person-btn" type="button" onClick={() => onEdit(employee.id)} aria-label={`Ver os dias de ${employee.name}`}>
+              <Face employee={employee} photo={photos[employee.id]} color={sectorColor(db, employee.sectorId)} />
+              <span>
+                <strong>{employee.name}</strong>
+                <span className="meta">{sectorName(db, employee.sectorId)} · {sample ? `${sample.start} às ${sample.end}` : 'Folga'} · pausa {sample?.breakMin ?? 0} min</span>
+                <span className="meta">{patternLabel(employee.today)}</span>
+                <span className={over ? 'gap' : 'meta'}>{hoursLabel(employee.today)}</span>
+              </span>
+            </button>
+            <PersonButtons id={employee.id} />
+          </div>
         );
       })}
       {!db.employees.length ? <p className="hint">Ninguém ainda. Use o exemplo ou acrescente uma pessoa.</p> : null}
